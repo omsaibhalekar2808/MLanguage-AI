@@ -5,6 +5,7 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from pathlib import Path
+import os
 
 app = Flask(__name__)
 
@@ -96,4 +97,8 @@ def analyze():
     })
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1",port=5000,debug=False)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
